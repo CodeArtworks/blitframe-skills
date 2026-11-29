@@ -114,7 +114,7 @@ REST answers an HTTP status with `{ "error": { "code": "...", "message": "..." }
 |---|---|
 | `head_moved` | Get the head again (the project's, or the variation's from `blitframe:list_variations` with its name as `q`), re-apply your change, send it again |
 | `idempotency_key_reused`, `idempotency_key_in_use` | See the retry table above |
-| `variation_exists`, `variation_limit` | The project has that variation name already, or 100 variations. Use the existing one, or ask the user which to delete |
+| `variation_exists`, `variation_limit` | The project has that variation name already, or 10,000 variations. Use the existing one, or ask the user which to delete |
 | `invalid_request`, `invalid_arguments` | Fix the field the message names |
 | `version_not_renderable` | Fix what the message names: the version's `problems`, its total size, an odd width or height, or what a render stages |
 | `font_license_required` | Ask the user to confirm the font license, then send `fontLicenseAccepted: true` |
