@@ -1,6 +1,6 @@
 # Large files and ZIPs
 
-For a file too large to send inline in an edit (the request is at most 64 MB, about 45 MB of binary once base64-encoded), a new file for a render's replacements, or a whole project as a ZIP. MCP tools are written `blitframe:<tool>`.
+For a picture, video, sound, font or model, a new file for a render's replacements, or a whole project as a ZIP. MCP tools are written `blitframe:<tool>`.
 
 ## Upload, then use
 
@@ -26,11 +26,10 @@ For a file too large to send inline in an edit (the request is at most 64 MB, ab
 
 - A failed upload's `error.code` says what to do: `interrupted` means complete it again (the bytes are not sent again; an upload is checked at most three times, then fails with `check_limit`); anything else is about the file, so create a new upload.
 - An edit or render that names an upload answers `upload_incomplete`, `upload_processing` or `upload_failed` until the upload is `ready`. Each upload is used once: a batch of renders needs one upload per row that uses it, and a render's uploads are used up once its version is made. To render those replacements again (after a frames preview, or for a failed row), render that `versionId` without replacements, or upload the files again.
-- An unused upload expires after 1 hour (24 hours for multipart). A workspace holds at most 100 unused uploads (`upload_limit`); `blitframe:delete_upload` (`DELETE /uploads/{uploadId}`) discards one, after asking the user.
+- An unused upload expires after 1 hour (24 hours for multipart). A workspace holds at most 2,000 unused uploads (`upload_limit`); `blitframe:delete_upload` (`DELETE /uploads/{uploadId}`) discards one, after asking the user.
 - Uploads go up to 8 GB, but each file type has its own limit (128 MB for an image, 4 GB for a video), and the plan caps a project: the files of one version together (`limits.maxProjectBytes` in `blitframe:get_usage`). An upload, edit or ZIP import past it is `403 project_too_large` (a ZIP's upload only when it is too large to import over any head): tell the user to remove files or choose a larger plan, and don't retry. `blitframe:get_file_capabilities` (`GET /files/capabilities`) lists every type with its limits.
 - A ZIP has `data.json` at its root, or inside one top-level folder. A ZIP with font files needs `fontLicenseAccepted: true`. A ZIP import replaces every file of the project with the ZIP's; an edit changes only the files it names.
 - A large ZIP still importing after about 50 seconds answers with an import instead of a version: follow it with `blitframe:get_zip_import` (`GET /projects/{projectId}/package/{importId}` with `Prefer: wait=50`) until `status` is `succeeded` or `failed`.
 - A file already in any version of the workspace needs no upload: an edit's file `{ "path": "...", "fromVersionId": "...", "fromPath": "..." }`. `blitframe:list_project_files` (`GET /projects/{projectId}/files`) finds one.
-- If your sandbox cannot make HTTP `PUT` requests, send files inline in an edit with `contentBase64` instead. For a render, add the file to the project that way first and replace by `path`.
 
 Every detail: `https://codeartworks.com/docs/blitframe/uploads.md`.

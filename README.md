@@ -66,7 +66,7 @@ the link.
 | [`blitframe-create-video`](skills/blitframe-create-video/SKILL.md) | From nothing to a first MP4, with a starter composition |
 | [`blitframe-data-json`](skills/blitframe-data-json/SKILL.md) | Writing and editing `data.json`, and reading the format reference one section at a time |
 | [`blitframe-variations`](skills/blitframe-variations/SKILL.md) | Variations of a template: a lasting variation per language or brand, replacements in a render, one batch from a spreadsheet, a separate copy, text fitting |
-| [`blitframe-render`](skills/blitframe-render/SKILL.md) | Formats, quality, cost, batch renders, ZIP archives, share links, HTML5 ads |
+| [`blitframe-render`](skills/blitframe-render/SKILL.md) | Formats, quality, cost, batch renders, ZIP archives, render links, HTML5 ads |
 | [`blitframe-docs`](skills/blitframe-docs/SKILL.md) | Finding any docs page and fetching it as Markdown |
 
 The skills are Markdown only. They contain no scripts and run no code on your machine.

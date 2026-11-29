@@ -47,7 +47,7 @@ Prefer one section over a whole page: the format reference alone is very long. A
 | [`editing`](https://codeartworks.com/docs/blitframe/editing.md) | Replacing text, fonts, images and video by layer, in an edit or a render; many videos from a data sheet |
 | [`text-fitting`](https://codeartworks.com/docs/blitframe/text-fitting.md) | Keeping replaced copy inside its space |
 | [`renders`](https://codeartworks.com/docs/blitframe/renders.md) | Formats, quality, status, output, batch renders, archives, HTML5 ads, pricing, plan limits |
-| [`sharing`](https://codeartworks.com/docs/blitframe/sharing.md) | Share links |
+| [`render-links`](https://codeartworks.com/docs/blitframe/render-links.md) | Render links |
 | [`webhooks`](https://codeartworks.com/docs/blitframe/webhooks.md) | Events, delivery, signatures, the delivery log |
 | [`errors`](https://codeartworks.com/docs/blitframe/errors.md) | Every error code and what to do, and what is safe to retry |
 | [`limits`](https://codeartworks.com/docs/blitframe/limits.md) | Sizes, durations, counts, rate limits, plan limits, the render-second balance, retention |

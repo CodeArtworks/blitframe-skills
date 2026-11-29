@@ -15,7 +15,7 @@ Blitframe renders compositions: a `data.json` plus its images, video, fonts, aud
 | Make a new video from a description | `blitframe-create-video` |
 | Write or change a composition (`data.json`) | `blitframe-data-json` |
 | Keep a variation of a video (a language, a brand), swap its text or images, one video per row of data | `blitframe-variations` |
-| Render, preview, cost, share links, ZIPs, HTML5 ads | `blitframe-render` |
+| Render, preview, cost, render links, ZIPs, HTML5 ads | `blitframe-render` |
 | Look up a field, limit or error | `blitframe-docs` |
 
 ## Two ways in
@@ -36,7 +36,7 @@ export BLITFRAME=https://blitframe.codeartworks.com/v1
 export BLITFRAME_API_KEY=blitframe_...
 ```
 
-REST bodies are JSON with camelCase fields. Lists are `{ "items": [...], "next": "..." }`.
+REST bodies are JSON with camelCase fields. Lists are `{ "items": [...], "next": "..." }`; render statuses and cancels are `{ "renders": [...] }`.
 
 ## The model
 
@@ -68,7 +68,7 @@ A new project starts empty. Versions never change: to undo, edit again with `res
   "message": "Change the headline",
   "files": [
     { "path": "data.json", "content": "<the whole file as text>" },
-    { "path": "images/logo.png", "contentBase64": "<binary as base64>" }
+    { "path": "images/logo.png", "uploadId": "<a ready upload>" }
   ],
   "delete": ["images/old-logo.png"]
 }
@@ -76,9 +76,9 @@ A new project starts empty. Versions never change: to undo, edit again with `res
 
 - **Edit `main`, unless the task is a variation.** Add `"variation": "<name>"` to edit another variation's head; `expectedHeadVersionId` is then that variation's head.
 - **Edit on the head you read.** Send `expectedHeadVersionId` whenever the change depends on what you read, such as a whole `data.json`: the edit is refused with `head_moved` when the head has moved since; read that head again (the project's for `main`, the variation's from `blitframe:list_variations` with its name as `q`), re-apply your change to it and send it again. Never replay a stale file. Without `expectedHeadVersionId`, the change applies to whatever the head is, and when another edit lands first Blitframe makes yours again on the new head, three tries in all before `head_moved`.
-- **An edit is a change, not a full upload.** Files you do not mention are kept. Each file has a `path` and exactly one source: `content` (UTF-8 text), `contentBase64` (binary), `uploadId` or `fromVersionId`.
+- **An edit is a change, not a full upload.** Files you do not mention are kept. Each file has a `path` and exactly one source: `content` (UTF-8 text), `uploadId` or `fromVersionId`.
 - **Read the answer.** An edit always answers with a version. It renders only when `renderable` is `true`. Otherwise fix every item in `problems` and edit again. `warnings` do not block: each says what will render differently from what is written.
-- **A request is at most 64 MB** of UTF-8 JSON, about 45 MB of binary once base64-encoded (another charset is refused with `415`). For a larger file or a project ZIP, read [references/uploads.md](references/uploads.md).
+- **A request is at most 64 MB** of UTF-8 JSON (another charset is refused with `415`). For any binary file or a project ZIP, read [references/uploads.md](references/uploads.md).
 - The MCP server refuses an argument a tool does not take (`invalid_request`): check the tool's input schema instead of guessing a name.
 - **Make retries safe.** Send an idempotency key with every edit and render: `idempotencyKey` over MCP, the `Idempotency-Key` header over REST, a new unique value (such as a UUID) per operation. When a call times out or its answer is lost, send it again with the same key and the same arguments: you get the first call's version or render, and nothing is made or charged twice. `blitframe:create_project`, `blitframe:import_zip` and `blitframe:create_variation` take one too.
 
@@ -89,7 +89,7 @@ A new project starts empty. Versions never change: to undo, edit again with `res
 | `idempotency_key_in_use` (409) | The first call is still running. Wait, then send it again with the same key. A render's retry never gets it, and a ZIP import's almost never: each waits for the first call's render or import and answers with it |
 | Any other error | The first call failed and made nothing. Fix it and send again; the key is still free |
 
-Keys are 1 to 200 characters and last 24 hours; render keys have no `/` and do not start with `share:`.
+Keys are 1 to 200 characters and last 24 hours; render keys have no `/` and do not start with `render-link:`.
 
 ## Safety
 
@@ -100,10 +100,10 @@ Keys are 1 to 200 characters and last 24 hours; render keys have no `/` and do n
 
 | What | MCP | REST |
 |---|---|---|
-| Delete data | `blitframe:delete_project`, `blitframe:delete_variation` (share links that follow it go too), `blitframe:delete_render`, `blitframe:delete_upload` | `DELETE /projects/{projectId}`, `/projects/{projectId}/variations/{name}`, `/renders/{renderId}`, `/uploads/{uploadId}` |
+| Delete data | `blitframe:delete_project`, `blitframe:delete_variation` (render links that follow it go too), `blitframe:delete_render`, `blitframe:delete_upload` | `DELETE /projects/{projectId}`, `/projects/{projectId}/variations/{name}`, `/renders/{renderId}`, `/uploads/{uploadId}` |
 | Stop work | `blitframe:cancel_render`, `blitframe:cancel_renders` | `POST /renders/{renderId}/cancel`, `POST /renders/cancel` |
-| Make a video public | `blitframe:create_share_link` | `POST /projects/{projectId}/share-links` |
-| Take a link or key away | `blitframe:delete_share_link`, `blitframe:revoke_api_key` | `DELETE /share-links/{linkId}`, `DELETE /api-keys/{apiKeyId}` |
+| Make a video public | `blitframe:create_render_link` | `POST /projects/{projectId}/render-links` |
+| Take a link or key away | `blitframe:delete_render_link`, `blitframe:revoke_api_key` | `DELETE /render-links/{linkId}`, `DELETE /api-keys/{apiKeyId}` |
 | Send events somewhere | `blitframe:create_webhook`, `blitframe:update_webhook`, `blitframe:rotate_webhook_secret`, `blitframe:delete_webhook` | `POST /webhooks`, `PATCH /webhooks/{webhookId}`, `POST /webhooks/{webhookId}/rotate-secret`, `DELETE /webhooks/{webhookId}` |
 
 ## Errors

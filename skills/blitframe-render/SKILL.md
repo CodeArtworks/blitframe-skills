@@ -1,6 +1,6 @@
 ---
 name: blitframe-render
-description: Renders video on Blitframe and delivers the results. Covers MP4, HLS and frame renders, quality, what a render costs in render seconds and when it is refunded, plan limits, waiting for a result, previewing with frames, batch renders, cancelling, ZIP archives of many videos, share links that play in the browser, and HTML5 ad packages for ad networks. Use when the user asks to render, export, download, preview, share or deliver a video, animation or still frames, to estimate or explain a cost or a refused or failed render, or to package a video as an HTML5 or playable ad, whether or not they name Blitframe.
+description: Renders video on Blitframe and delivers the results. Covers MP4, HLS and frame renders, quality, what a render costs in render seconds and when it is refunded, plan limits, waiting for a result, previewing with frames, batch renders, cancelling, ZIP archives of many videos, render links that play in the browser, and HTML5 ad packages for ad networks. Use when the user asks to render, export, download, preview, share or deliver a video, animation or still frames, to estimate or explain a cost or a refused or failed render, or to package a video as an HTML5 or playable ad, whether or not they name Blitframe.
 license: MIT
 ---
 
@@ -41,7 +41,7 @@ Size and frame rate come from `data.json`; a render request cannot change them.
 
 The answer's `sourceVersionId` is the version the request started from (the head, or the `versionId` sent), and `versionId` is the exact version rendered. They are the same unless the render has `replacements`: then Blitframe makes the render its own version, and `versionId` is `null` until it is ready, within seconds.
 
-Send an idempotency key with every render, so a retry after a timeout or a lost answer cannot charge twice: `idempotencyKey` over MCP, the `Idempotency-Key` header over REST (1 to 200 characters, no `/`, not starting with `share:`), a new value per render. The same request with the same key returns the same render for 24 hours (over REST with `Idempotent-Replayed: true`), without a second charge, even when the head has moved since. The same key with a different request fails with `idempotency_key_reused`: use a new key. A render you deleted frees its key.
+Send an idempotency key with every render, so a retry after a timeout or a lost answer cannot charge twice: `idempotencyKey` over MCP, the `Idempotency-Key` header over REST (1 to 200 characters, no `/`, not starting with `render-link:`), a new value per render. The same request with the same key returns the same render for 24 hours (over REST with `Idempotent-Replayed: true`), without a second charge, even when the head has moved since. The same key with a different request fails with `idempotency_key_reused`: use a new key. A render you deleted frees its key.
 
 ## Wait, then hand over
 
@@ -109,16 +109,16 @@ Ask the user first.
 - `blitframe:cancel_renders` (`POST /renders/cancel`) cancels up to 1,000.
 - `blitframe:delete_render` (`DELETE /renders/{renderId}`) deletes a finished render and its files. A queued or running one answers `render_active`: cancel it first. Deleting does not change the balance.
 
-## Share links
+## Render links
 
-A share link is a public page that plays a project's video, without an account: `blitframe:create_share_link` (`POST /projects/{projectId}/share-links`) with an optional `quality`, and `versionId` or `variation`. Give the user the answer's `url`.
+A render link is a public page that plays a project's video, without an account: `blitframe:create_render_link` (`POST /projects/{projectId}/render-links`) with an optional `quality`, and `versionId` or `variation`. Give the user the answer's `url`.
 
 - **Ask the user before creating one.** Anyone with the link can watch.
 - 3D models need a plan that includes them (`limits.threeD` in `blitframe:get_usage`): a version holding a `.glb` or `.gltf` file renders only there, otherwise `403 plan_feature`.
-- Share links need a plan that includes them (`limits.shareLinks` in `blitframe:get_usage`); otherwise `403 plan_feature`, and a workspace's links stop playing while its plan lacks them.
+- Render links need a plan that includes them (`limits.renderLinks` in `blitframe:get_usage`); otherwise `403 plan_feature`, and a workspace's links stop playing while its plan lacks them.
 - Without `versionId` the link follows the head of `main`, or of the `variation` you name, and is deleted with that variation; with `versionId`, the link stays on that version.
 - Opening the page renders nothing. If no plain render of that version and quality exists yet, the first visitor to press Play queues one HLS render, charged to the workspace. To avoid that, render the version yourself first at the link's quality with the default `h264` codec, without `name`, `audio`, `replacements` or `encoding`.
-- A project can have 50 links. `blitframe:list_share_links` (`GET /projects/{projectId}/share-links`) lists them; `blitframe:delete_share_link` (`DELETE /share-links/{linkId}`) revokes one.
+- A project can have 50 links. `blitframe:list_render_links` (`GET /projects/{projectId}/render-links`) lists them; `blitframe:delete_render_link` (`DELETE /render-links/{linkId}`) revokes one.
 
 ## HTML5 ads
 
@@ -138,4 +138,4 @@ A share link is a public page that plays a project's video, without an account: 
 - The whole ad must be under 5 MB (`too_large`): render at a lower `quality`, or shorten the video.
 - `render_not_ready` means the render is not finished (wait for it), or it failed or was cancelled (render the version again); `backup_unavailable` means retry.
 
-More: `https://codeartworks.com/docs/blitframe/renders.md` and `https://codeartworks.com/docs/blitframe/sharing.md`.
+More: `https://codeartworks.com/docs/blitframe/renders.md` and `https://codeartworks.com/docs/blitframe/render-links.md`.
