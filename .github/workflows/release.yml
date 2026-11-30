@@ -1,0 +1,54 @@
+name: Release
+
+# A version tag (v1.2.3, matching plugin.json, on a commit in main) becomes a release once every check passes. Its files keep the same
+# names in every release, so a link such as
+#   https://github.com/CodeArtworks/blitframe-skills/releases/latest/download/blitframe-skills.zip
+# always hands out the newest one.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Files
+        id: version
+        run: |
+          version=$(python3 scripts/package.py)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version"; exit 1; fi
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_REF_NAME is not on main"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" dist/* \
+            --target "$GITHUB_SHA" \
+            --title "Blitframe skills $VERSION" \
+            --notes "To add one skill in Claude, upload its zip under Customize > Skills. blitframe-skills.zip holds every skill." \
+            --generate-notes \
+            --latest
