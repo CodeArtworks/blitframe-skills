@@ -124,4 +124,6 @@ REST answers an HTTP status with `{ "error": { "code": "...", "message": "..." }
 | `unauthorized`, `role_not_allowed`, `email_not_verified` | The key or sign-in. The user fixes it in the console |
 | `workspace_suspended` | Stop and tell the user: only Code Artworks support can restore the workspace |
 
+When a tool is missing, confusing or broken, send `blitframe:send_feedback` (`POST /feedback`) with a `category`, then carry on. Nobody answers it; for help with a render or version, use `blitframe:report_problem`.
+
 Every code is in `https://codeartworks.com/docs/blitframe/errors.md`. Webhooks and API keys have no skill of their own: `https://codeartworks.com/docs/blitframe/webhooks.md` and `https://codeartworks.com/docs/blitframe/authentication.md`.
