@@ -44,7 +44,7 @@ Prefer one section over a whole page: the format reference alone is very long. A
 | [`data-json`](https://codeartworks.com/docs/blitframe/data-json.md) | A complete small composition, and what Blitframe checks |
 | [`data-json-format`](https://codeartworks.com/docs/blitframe/data-json-format.md) | The full composition format reference |
 | [`fonts`](https://codeartworks.com/docs/blitframe/fonts.md) | Project fonts, the font library, license confirmation |
-| [`editing`](https://codeartworks.com/docs/blitframe/editing.md) | Replacing text, fonts, images and video by layer, in an edit or a render; many videos from a data sheet |
+| [`layers`](https://codeartworks.com/docs/blitframe/layers.md) | Finding a version's layers, and what a replacement can change in text, fonts, images and video |
 | [`text-fitting`](https://codeartworks.com/docs/blitframe/text-fitting.md) | Keeping replaced copy inside its space |
 | [`renders`](https://codeartworks.com/docs/blitframe/renders.md) | Formats, quality, status, output, batch renders, archives, HTML5 ads, pricing, plan limits |
 | [`render-links`](https://codeartworks.com/docs/blitframe/render-links.md) | Render links |
