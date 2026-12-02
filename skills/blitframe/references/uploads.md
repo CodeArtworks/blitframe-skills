@@ -4,7 +4,7 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
 
 ## Upload, then use
 
-1. **Create the upload** with the file's real name and exact size: `blitframe:create_upload` (`POST /uploads` with `fileName` and `sizeBytes`). The extension must be a supported file type, or `.zip`.
+1. **Create the upload** with the file's real name and exact size: `blitframe:create_upload` (`POST /uploads` with `fileName` and `sizeBytes`). The extension must be a supported file type, or `.zip`. With an idempotency key, a retry after a lost answer gets the same upload with fresh URLs, not a second one.
 2. **`PUT` the raw bytes** to the returned `url`, without an `Authorization` header: `curl -X PUT --upload-file background.mp4 "$UPLOAD_URL"`. The URL accepts exactly `sizeBytes` bytes; any other size gets `SignatureDoesNotMatch`. Lost the URL? `blitframe:get_upload` (`GET /uploads/{uploadId}`) answers a fresh one while the upload is `open`.
 3. **Complete it:** `blitframe:complete_upload` (`POST /uploads/{uploadId}/complete`). Blitframe then checks the file. While `status` is `processing`, wait with `blitframe:get_upload` (`GET /uploads/{uploadId}` with `Prefer: wait=50`) until it is `ready` or `failed`.
 4. **Use the `ready` upload once:**

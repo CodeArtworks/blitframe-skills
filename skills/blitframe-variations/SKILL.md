@@ -97,11 +97,11 @@ Every project has the variation `main`. Edits, history, ZIP imports, renders, ba
 
 | Layer | Fields |
 |---|---|
-| Text | `text` (the new copy, not empty), `font`, or both. `font` is a library font slug from `blitframe:list_fonts` (`GET /fonts`), or the path of a font file already in the version named `Family-Style` |
+| Text | `text` (the new copy, not empty), `font`, or both. `font` is a library font slug from `blitframe:list_fonts` (`GET /fonts`), or the path of a font file already in the version named `Family-Style`. `justify`: `left`, `center` or `right`, such as `right` for Hebrew or Arabic |
 | Image or video | Exactly one of `path` (a file already in the version) or `file` (a new file, with `uploadId`, or over REST `contentBase64` up to 1 MB). Images also take `fit` |
 
 - Each layer can be replaced once per render or edit, up to 200 layers.
-- Text keeps its style: size, color, tracking, alignment and animation. Only the copy and, if sent, the font change.
+- Text keeps its style: size, color, tracking, alignment and animation. Only the copy and, if sent, the font and `justify` change.
 - An image or video layer's asset must declare `w` and `h` (1 to 4096), or the replacement is refused with `invalid_request`.
 - `fit: "contain"` (the default) fits the new image inside the space the original artwork took; `"cover"` fills it and crops, for backgrounds. Video is stretched to the declared size, so use a clip with the same aspect ratio. `fit` is refused for video.
 - A new file goes at a path that is not in the version yet (`images/new-photo.png`, not the old image's path). In a render it comes from an upload (the `blitframe` skill's `references/uploads.md`), and each upload is used once.
