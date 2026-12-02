@@ -123,7 +123,7 @@ A render link is a public page that plays a project's video, without an account:
 
 ## HTML5 ads
 
-`blitframe:export_html_ad` (`POST /renders/{renderId}/html` with `platform`, `interaction` and `clickUrl`) queues an HTML5 ad of a succeeded H.264 MP4 or HLS render and returns it with its `id`; asking again for the same ad returns that one. Then `blitframe:get_html_ad` with `waitSeconds` (`GET /renders/{renderId}/html/{htmlAdId}` with `Prefer: wait=50`) until `status` is `ready`, and give the user its `url` (one `index.html` or an `ad.zip`, as `fileName` says, valid for an hour), or `failed`, when `error` says why. Ads are kept 24 hours.
+`blitframe:export_html_ad` (`POST /renders/{renderId}/html` with `platform`, `interaction` and `clickUrl`) queues an HTML5 ad of a succeeded H.264 MP4 or HLS render and returns it with its `id`; asking again for the same ad returns that one, with `200` once it is ready. Then `blitframe:get_html_ad` with `waitSeconds` (`GET /renders/{renderId}/html/{htmlAdId}` with `Prefer: wait=50`) until `status` is `ready`, and give the user its `url` (one `index.html` or an `ad.zip`, as `fileName` says, valid for an hour), or `failed`, when `error` says why. Ads are kept 24 hours.
 
 | `platform` | Notes |
 |---|---|

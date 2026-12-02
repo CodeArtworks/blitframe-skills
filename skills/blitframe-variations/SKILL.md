@@ -206,7 +206,7 @@ Replaced copy can overflow the design. Fitting rules live in `text_fitting.json`
 | `rect` | An explicit `[x, y, width, height]` in composition pixels, in `rect` |
 
 - The baseline is the version the rules were added on, unless the edit sets `textFittingBaselineVersionId` to an earlier version in the history of the variation it edits. So add the rules to the template while it still has its original copy. Renders with replacements, variations started after the rules, and copies made with `fromVersionId` keep the template's baseline.
-- Fitting never blocks a render. A rule that cannot be applied, and text that cannot fit at `minSize` (it renders at `minSize` and overflows), show in the version's `warnings`: after an edit in its answer, after a render with replacements in the render's own `warnings`.
+- Fitting never blocks a render. A rule that cannot be applied, and text that cannot fit at `minSize` (it renders at `minSize`; box text is cut off at its box, point text runs past its region), show in the version's `warnings`: after an edit in its answer, after a render with replacements in the render's own `warnings`.
 - `textFit: true` on a layer in `blitframe:inspect_layers` means a rule applies to it.
 - Fitting measures TTF and OTF fonts only. Text in a WOFF or WOFF2 font renders but is not fitted.
 - Text that slides in or out from off-screen stays hidden there when its copy grows, unless the layer has a parent, 3D, animated rotation or a Corner Pin, CC Power Pin, Mirror, CC Cylinder or Transform effect.
