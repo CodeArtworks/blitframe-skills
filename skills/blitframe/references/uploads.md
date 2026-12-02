@@ -12,6 +12,7 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
    - in a replacement, as a new image or video: `"file": { "path": "images/product-42.png", "uploadId": "..." }`, in an edit or a render (a render takes new files only this way);
    - as a new project: `blitframe:create_project` (`POST /projects`) with `name` and `zipUploadId`;
    - as a project's next version: `blitframe:import_zip` (`POST /projects/{projectId}/package`) with `zipUploadId`, `variation` to import onto a variation other than `main`, and `expectedHeadVersionId` when it must replace the head you read.
+   - a ready export (`blitframe:export_version`) imports either way without downloading it: send its `id` as `fromExportId` instead of `zipUploadId`.
 5. **Send an idempotency key** with the edit, render, `blitframe:create_project` or `blitframe:import_zip` that uses the upload (`idempotencyKey` over MCP, the `Idempotency-Key` header over REST). Each upload is used once, so a retry without a key after a lost answer could fail on the used upload; with the same key it answers with what the first call made. An edit that names uploads is safe to send again even without a key: the same edit returns the version it made.
 
 ## Above 100 MB
