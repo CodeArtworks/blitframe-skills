@@ -31,13 +31,13 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 | `variation` | With `projectId` only: render the head of this variation instead of `main`'s (the `blitframe-variations` skill) |
 | `format` | `mp4` (default), `hls` or `frames` |
 | `codec` | `mp4` and `hls` only: `h264` (default), `hevc` or `av1`; `hevc` and `av1` need a plan with advanced encoding. HEVC and AV1 are smaller at the same quality but play on fewer devices; HTML ads need `h264` |
-| `quality` | `low`, `medium`, `high` (default) or `extraHigh`. It sets the bitrate for the composition's size and frame rate: `low` is half of `high`, `medium` three quarters, `extraHigh` one and a half. A render answers `quality: null` when quality sets nothing: frames, and `encoding.rateControl` `vbr` or `cbr` |
+| `quality` | `low`, `medium`, `high` (default) or `extraHigh`. It sets the bitrate for the video's size and frame rate: `low` is half of `high`, `medium` three quarters, `extraHigh` one and a half. A render answers `quality: null` when quality sets nothing: frames, and `encoding.rateControl` `vbr`, `cbr` or `cqp` |
 | `frames` | Only with `frames`, and required there: `{ "start": 0, "end": 30, "format": "png" }`. `end` is exclusive, so `start: 60, end: 61` is one frame. At most 1,000 frames. `png` (default) and `tga` keep transparency; `jpeg` does not |
 | `audio` | `{ "path": "audio/music.mp3", "offsetSeconds": 0 }`: audio for this render only, overriding the version's soundtrack. Frame renders ignore it |
 | `name` | The MP4's download file name, up to 200 characters |
 | `replacements` | New text, fonts, images or video by layer for this render alone; the head does not move (the `blitframe-variations` skill) |
-
-Size and frame rate come from `data.json`; a render request cannot change them.
+| `size` | `{ "width": 3840, "height": 2160 }`: scale the output; the composition is drawn at its own size and fitted, with black bars if the shape differs. Even for `mp4` and `hls`. Every plan, within its size limit |
+| `encoding` | `mp4` and `hls`, plan with advanced encoding: `rateControl` (`quality`, `vbr`, `cbr`, `cqp`), `bitrateKbps`, `maxBitrateKbps`, `qp`, `frameRate`, `gopFrames`, `idrFrames`, `preset`, `profile`, `level`, `colorTag`, `hlsSegmentSeconds`. `frameRate` does not resample: another rate plays faster or slower. The [renders page](https://codeartworks.com/docs/blitframe/renders#encoding-settings) lists the values |
 
 The answer's `sourceVersionId` is the version the request started from (the head, or the `versionId` sent), and `versionId` is the exact version rendered. They are the same unless the render has `replacements`: then Blitframe makes the render its own version, and `versionId` is `null` until it is ready, within seconds.
 
@@ -75,7 +75,7 @@ Refused when queued, with nothing charged:
 | Answer | Meaning | What to do |
 |---|---|---|
 | `422 version_not_renderable` | The version has problems, its files total more than 8 GB, a video was asked of an odd width or height, or what the render writes alone needs more than 40 GB | Fix the version or render frames for an odd size. Over 40 GB: frames, render fewer; video, choose a lower `quality` or a shorter video |
-| `403 plan_limit` | Longer or larger than the plan allows | Make the composition shorter or smaller in `data.json`, or tell the user what the message says lifts the limit |
+| `403 plan_limit` | Longer or larger than the plan allows | Make the composition shorter, ask for a smaller `size`, or tell the user what the message says lifts the limit |
 | `402 insufficient_render_seconds` | The balance is too low, there is no trial, the trial or plan ended, or a failed payment is still unpaid 3 days after the period ended | Tell the user what the message says. Do not retry |
 | `402 payment_disputed` | A payment is disputed with the card's bank | Tell the user. Renders are paused until it is closed |
 
@@ -100,7 +100,7 @@ A render is never retried for you. Rendering again is a new render. Each upload 
 - **Check up to 1,000:** `blitframe:get_render_statuses` (`POST /renders/statuses`) with `renderIds`. Ids that are not the workspace's come back in `notFound`.
 - **Deliver as one ZIP:** `blitframe:create_download_archive` (`POST /renders/download-archive`) with `renderIds` (succeeded MP4 or HLS renders, 8 GB in total) and an optional `name`; then `blitframe:get_download_archive` with `waitSeconds` (`GET /renders/download-archive/{archiveId}` with `Prefer: wait=50`) until `status` is `ready`, and give the user its `url`. Archives are kept 24 hours.
 - Queued renders all run; a busy queue gives each workspace a share of capacity by plan, and plans with a priority render queue start first. A workspace on the free trial renders one video at a time, so the rest of a trial batch stays `queued` until the one before it finishes: keep waiting, it is not stuck.
-- `codec` `hevc` or `av1`, and `encoding` (bitrate, keyframe interval, H.264 profile), need a plan with advanced encoding: `403 plan_feature` otherwise. A full workspace gets `403 storage_limit`: delete old renders or projects.
+- `codec` `hevc` or `av1`, and `encoding`, need a plan with advanced encoding: `403 plan_feature` otherwise. A full workspace gets `403 storage_limit`: delete old renders or projects.
 
 ## Cancel and delete
 
