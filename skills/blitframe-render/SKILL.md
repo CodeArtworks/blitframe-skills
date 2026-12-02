@@ -49,8 +49,8 @@ Send an idempotency key with every render, so a retry after a timeout or a lost 
 
 - Look at the result before you report it. Over MCP a succeeded render comes back with images: up to 8 of its first frames, or a video's poster (`includeImages: false` leaves them out). Over REST, download `output.frameUrls[0]` of a frame render, or `output.posterUrl` of a video, and look at that file.
 - `output.mp4Url` downloads the video. An `hls` render also has `output.hlsUrl`, a playlist for HLS players. A frame render has `output.frameUrls`, in order (only from this call, not from lists).
-- `output.posterUrl` is a JPEG still from the middle of a video.
-- Links last an hour (`output.expiresAt`). Get the render again for fresh ones.
+- `output.posterUrl` is a JPEG still of the frame `posterFrame` names, else the middle of the video.
+- Links last an hour (`output.expiresAt`), `output.hlsUrl` 6 hours. Get the render again for fresh ones.
 - An `hls` render can be watched while it renders: once `playback` is `streaming`, `output.hlsUrl` already plays.
 
 ## What it costs
