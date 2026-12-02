@@ -47,7 +47,7 @@ Send an idempotency key with every render, so a retry after a timeout or a lost 
 
 `blitframe:get_render` with `waitSeconds` up to 50 (`GET /renders/{renderId}` with `Prefer: wait=50`) holds the answer until the render is `succeeded`, `failed` or `cancelled`, or the time passes. Call it again while `status` is `queued` or `rendering`.
 
-- Look at the result before you report it. Over MCP a succeeded render comes back with images: up to 8 of its first frames, or a video's poster (`includeImages: false` leaves them out). Over REST, download `output.frameUrls[0]` of a frame render, or `output.posterUrl` of a video, and look at that file.
+- Look at the result, and read its `warnings`, before you report it. Over MCP a succeeded render comes back with images: up to 8 of its first frames, or a video's poster (`includeImages: false` leaves them out). Over REST, download `output.frameUrls[0]` of a frame render, or `output.posterUrl` of a video, and look at that file.
 - `output.mp4Url` downloads the video. An `hls` render also has `output.hlsUrl`, a playlist for HLS players. A frame render has `output.frameUrls`, in order (only from this call, not from lists).
 - `output.posterUrl` is a JPEG still of the frame `posterFrame` names, else the middle of the video.
 - Links last an hour (`output.expiresAt`), `output.hlsUrl` 6 hours. Get the render again for fresh ones.
