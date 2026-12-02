@@ -75,7 +75,7 @@ Sections that are asked for often:
 
 ## The REST API as a schema
 
-- OpenAPI 3.1: `https://blitframe.codeartworks.com/openapi/v1.json` (also at `https://codeartworks.com/docs/openapi/blitframe.json`).
+- OpenAPI 3.1: `https://codeartworks.com/docs/openapi/blitframe.json`.
 - A page for every endpoint, with its fields and a request in curl, Python, Node.js, PHP, Ruby, Go, C# and Java: `https://codeartworks.com/reference/blitframe`.
 - Over MCP, each tool's input schema is the request's shape, and a tool runs the same operation as its REST endpoint.
 
