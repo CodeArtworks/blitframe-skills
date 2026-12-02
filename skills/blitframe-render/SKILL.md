@@ -10,7 +10,7 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 
 ## Before you render
 
-1. The version's `renderable` is `true` (`blitframe:get_project` shows it for `main`'s head; for another variation, `blitframe:get_version` with its `headVersionId` from `blitframe:list_variations` with its name as `q`). A version with `problems` is refused (`422 version_not_renderable`), and so is an empty project.
+1. The version's `renderable` is `true` (`blitframe:get_project` shows it for `main`'s head; for another variation, `blitframe:list_variations` with its name as `q`). A version with `problems` is refused (`422 version_not_renderable`), and so is an empty project.
 2. `blitframe:get_usage` (`GET /usage`) shows `renderSecondsRemaining` and `limits`:
    - `maxDurationSeconds` caps an MP4 or HLS video; `maxLongEdge` and `maxShortEdge` cap the composition's size in every format. `null` means Blitframe's own maximum.
    - `watermark: true` means outputs carry a small "Made with Blitframe" mark.
@@ -84,7 +84,7 @@ Failed after it started (`status: "failed"`, with `error.code`):
 | `error.code` | What to do |
 |---|---|
 | `render_failed` | The engine could not render the version. Check the composition against the supported features (the `blitframe-data-json` skill) |
-| `render_time_limit` | Its frames took longer than the render seconds it costs (at least 5 seconds), and it is not refunded. Simplify the composition (fewer or lighter 3D models, effects, precompositions or video layers) before rendering again |
+| `render_time_limit` | Its frames took longer than the render seconds it costs (at least 5 seconds; PNG and TGA frames get extra time to write), and it is not refunded. Simplify the composition (fewer or lighter 3D models, effects, precompositions or video layers), or for PNG and TGA frames render fewer frames per request or use JPEG, before rendering again |
 | `render_timed_out` | It ran past its time limit (30 minutes for copying its files, plus its start-up and frame time), or did not reach its first frame within 1 minute (refunded: render again). Otherwise make the composition shorter or simpler. When the message says the videos and images it converted are kept, render again: it goes on from them. When it names a file or a step it could not finish in time, rendering again stops there too: do what it says, such as trimming that video or uploading it as an 8-bit H.264 MP4 of at most 4,096 pixels |
 | `version_not_renderable` | With `replacements` and `versionId` still `null`: the replacements' files would take the render's version over 8 GB, so none was made. Use smaller replacement files. With `replacements` otherwise: the version made for the render may have problems; `blitframe:get_version` with its `versionId` lists them. With no problems, it needs more than 40 GB on the render server: declare images at their file's size, use fewer or shorter transparent or odd-sized videos, or render fewer frames or a shorter video. Rendering the same version again fails the same way |
 | `interrupted` | Render again. When the message names a missing file, add that file again with an edit and render the new head |
