@@ -105,7 +105,7 @@ A render is never retried for you. Rendering again is a new render. Each upload 
 
 Ask the user first.
 
-- `blitframe:cancel_render` (`POST /renders/{renderId}/cancel`) stops a queued or running render and refunds it, with the exceptions above. A running render comes back still `rendering`, with `cancelRequested: true`, and turns `cancelled` within seconds. A finished one answers `render_finished`.
+- `blitframe:cancel_render` (`POST /renders/{renderId}/cancel`) stops a queued or running render and refunds it, with the exceptions above. A running render comes back still `rendering`, with `cancelRequested: true`, and turns `cancelled` within seconds. A succeeded or failed one answers `render_finished`; a cancelled one comes back as it is.
 - `blitframe:cancel_renders` (`POST /renders/cancel`) cancels up to 1,000.
 - `blitframe:delete_render` (`DELETE /renders/{renderId}`) deletes a finished render and its files. A queued or running one answers `render_active`: cancel it first. Deleting does not change the balance.
 

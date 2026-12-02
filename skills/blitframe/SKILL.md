@@ -17,6 +17,7 @@ Blitframe renders compositions: a `data.json` plus its images, video, fonts, aud
 | Keep a variation of a video (a language, a brand), swap its text or images, one video per row of data | `blitframe-variations` |
 | Render, preview, cost, render links, ZIPs, HTML5 ads | `blitframe-render` |
 | Look up a field, limit or error | `blitframe-docs` |
+| Back up or copy a whole project, every variation | `blitframe:export_project` (`POST /projects/{projectId}/export`), then `blitframe:create_project` with `fromExportId`: [references/uploads.md](references/uploads.md) |
 
 ## Two ways in
 
