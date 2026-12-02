@@ -31,7 +31,7 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 | `variation` | With `projectId` only: render the head of this variation instead of `main`'s (the `blitframe-variations` skill) |
 | `format` | `mp4` (default), `hls` or `frames` |
 | `codec` | `mp4` and `hls` only: `h264` (default), `hevc` or `av1`; `hevc` and `av1` need a plan with advanced encoding. HEVC and AV1 are smaller at the same quality but play on fewer devices; HTML ads need `h264` |
-| `quality` | `low`, `medium`, `high` (default) or `extraHigh`. It sets the bitrate for the composition's size and frame rate: `low` is half of `high`, `medium` three quarters, `extraHigh` one and a half |
+| `quality` | `low`, `medium`, `high` (default) or `extraHigh`. It sets the bitrate for the composition's size and frame rate: `low` is half of `high`, `medium` three quarters, `extraHigh` one and a half. A render answers `quality: null` when quality sets nothing: frames, and `encoding.rateControl` `vbr` or `cbr` |
 | `frames` | Only with `frames`, and required there: `{ "start": 0, "end": 30, "format": "png" }`. `end` is exclusive, so `start: 60, end: 61` is one frame. At most 1,000 frames. `png` (default) and `tga` keep transparency; `jpeg` does not |
 | `audio` | `{ "path": "audio/music.mp3", "offsetSeconds": 0 }`: audio for this render only, overriding the version's soundtrack. Frame renders ignore it |
 | `name` | The MP4's download file name, up to 200 characters |
@@ -105,7 +105,7 @@ A render is never retried for you. Rendering again is a new render. Each upload 
 
 Ask the user first.
 
-- `blitframe:cancel_render` (`POST /renders/{renderId}/cancel`) stops a queued or running render and refunds it, with the exceptions above. A running render comes back still `rendering` and turns `cancelled` within seconds. A finished one answers `render_finished`.
+- `blitframe:cancel_render` (`POST /renders/{renderId}/cancel`) stops a queued or running render and refunds it, with the exceptions above. A running render comes back still `rendering`, with `cancelRequested: true`, and turns `cancelled` within seconds. A finished one answers `render_finished`.
 - `blitframe:cancel_renders` (`POST /renders/cancel`) cancels up to 1,000.
 - `blitframe:delete_render` (`DELETE /renders/{renderId}`) deletes a finished render and its files. A queued or running one answers `render_active`: cancel it first. Deleting does not change the balance.
 
@@ -118,11 +118,11 @@ A render link is a public page that plays a project's video, without an account:
 - Render links need a plan that includes them (`limits.renderLinks` in `blitframe:get_usage`); otherwise `403 plan_feature`, and a workspace's links stop playing while its plan lacks them.
 - Without `versionId` the link follows the head of `main`, or of the `variation` you name, and is deleted with that variation; with `versionId`, the link stays on that version.
 - Opening the page renders nothing. If no plain render of that version and quality exists yet, the first visitor to press Play queues one HLS render, charged to the workspace. To avoid that, render the version yourself first at the link's quality with the default `h264` codec, without `name`, `audio`, `replacements` or `encoding`.
-- A project can have 50 links. `blitframe:list_render_links` (`GET /projects/{projectId}/render-links`) lists them; `blitframe:delete_render_link` (`DELETE /render-links/{linkId}`) revokes one.
+- A project can have 50 links. `blitframe:list_render_links` (`GET /projects/{projectId}/render-links`) lists them, or the whole workspace's without `projectId` (`GET /render-links`, paged with `before`); `blitframe:delete_render_link` (`DELETE /render-links/{linkId}`) revokes one.
 
 ## HTML5 ads
 
-`blitframe:export_html_ad` (`GET /renders/{renderId}/html?platform=...&clickUrl=...`) wraps a succeeded MP4 or HLS render as an HTML5 ad and returns a download `url` (one `index.html` or an `ad.zip`, valid for an hour).
+`blitframe:export_html_ad` (`POST /renders/{renderId}/html` with `platform`, `interaction` and `clickUrl`) queues an HTML5 ad of a succeeded H.264 MP4 or HLS render and returns it with its `id`; asking again for the same ad returns that one. Then `blitframe:get_html_ad` with `waitSeconds` (`GET /renders/{renderId}/html/{htmlAdId}` with `Prefer: wait=50`) until `status` is `ready`, and give the user its `url` (one `index.html` or an `ad.zip`, as `fileName` says, valid for an hour), or `failed`, when `error` says why. Ads are kept 24 hours.
 
 | `platform` | Notes |
 |---|---|
@@ -135,7 +135,7 @@ A render link is a public page that plays a project's video, without an account:
 | `mintegral`, `moloco`, `liftoff` | Playable ad as one HTML file |
 
 - `clickUrl` is an absolute `https://` URL. `interaction` is `video` or `tapToContinue`; playable platforms accept only `tapToContinue`.
-- The whole ad must be under 5 MB (`too_large`): render at a lower `quality`, or shorten the video.
+- The whole ad must be under 5 MB (`too_large`). The error gives the ad's size and the `quality` or `encoding.bitrateKbps` that would fit, or says to shorten the video: render again with it.
 - `render_not_ready` means the render is not finished (wait for it), or it failed or was cancelled (render the version again); `backup_unavailable` means retry.
 
 More: `https://codeartworks.com/docs/blitframe/renders.md` and `https://codeartworks.com/docs/blitframe/render-links.md`.

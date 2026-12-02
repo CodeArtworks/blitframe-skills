@@ -54,7 +54,8 @@ With an API key in `BLITFRAME_API_KEY` (create one in the [console](https://app.
 
 ```text
 Make a 5-second 1280x720 video with Blitframe: the word "Hello" in white on a dark blue
-background, fading in. Render it as an MP4 and give me the link.
+background, fading in. Render one frame and look at it, then render an MP4 and give me
+the link.
 ```
 
 ## The skills
