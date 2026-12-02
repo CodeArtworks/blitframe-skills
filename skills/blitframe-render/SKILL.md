@@ -51,7 +51,8 @@ Send an idempotency key with every render, so a retry after a timeout or a lost 
 - `output.mp4Url` downloads the video. An `hls` render also has `output.hlsUrl`, a playlist for HLS players. A frame render has `output.frameUrls`, in order (only from this call, not from lists).
 - `output.posterUrl` is a JPEG still of the frame `posterFrame` names, else the middle of the video.
 - Links last an hour (`output.expiresAt`), `output.hlsUrl` 6 hours. Get the render again for fresh ones.
-- An `hls` render can be watched while it renders: once `playback` is `streaming`, `output.hlsUrl` already plays.
+- An `hls` render can be watched while it renders: once `playback` is `streaming`, `output.hlsUrl` already plays. A frame render's `playback` is `null`.
+- `variation` is the variation whose head was rendered, `null` for a render of a `versionId`.
 
 ## What it costs
 

@@ -5,7 +5,7 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
 ## Upload, then use
 
 1. **Create the upload** with the file's real name and exact size: `blitframe:create_upload` (`POST /uploads` with `fileName` and `sizeBytes`). The extension must be a supported file type, or `.zip`.
-2. **`PUT` the raw bytes** to the returned `url`, without an `Authorization` header: `curl -X PUT --upload-file background.mp4 "$UPLOAD_URL"`. The URL accepts exactly `sizeBytes` bytes.
+2. **`PUT` the raw bytes** to the returned `url`, without an `Authorization` header: `curl -X PUT --upload-file background.mp4 "$UPLOAD_URL"`. The URL accepts exactly `sizeBytes` bytes; any other size gets `SignatureDoesNotMatch`. Lost the URL? `blitframe:get_upload` (`GET /uploads/{uploadId}`) answers a fresh one while the upload is `open`.
 3. **Complete it:** `blitframe:complete_upload` (`POST /uploads/{uploadId}/complete`). Blitframe then checks the file. While `status` is `processing`, wait with `blitframe:get_upload` (`GET /uploads/{uploadId}` with `Prefer: wait=50`) until it is `ready` or `failed`.
 4. **Use the `ready` upload once:**
    - in an edit, as a file: `{ "path": "video/background.mp4", "uploadId": "..." }`, at a path with the upload's extension;
@@ -13,7 +13,7 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
    - as a new project: `blitframe:create_project` (`POST /projects`) with `name` and `zipUploadId`;
    - as a project's next version: `blitframe:import_zip` (`POST /projects/{projectId}/package`) with `zipUploadId`, `variation` to import onto a variation other than `main`, and `expectedHeadVersionId` when it must replace the head you read.
    - a ready export (`blitframe:export_version`) imports either way without downloading it: send its `id` as `fromExportId` instead of `zipUploadId`.
-   - a whole-project export (`blitframe:export_project`, `POST /projects/{projectId}/export`; each variation's head without history, files exactly as stored, `text_fitting.json` included; fetched with `blitframe:get_version_export` and `projectId`, `GET /projects/{projectId}/export/{exportId}`) restores only as a new project, with every variation: `blitframe:create_project` with `fromExportId` or `zipUploadId`.
+   - a whole-project export (`blitframe:export_project`, `POST /projects/{projectId}/export`; each variation's head without history, files exactly as stored, `text_fitting.json` included; its `versionId` is `main`'s head when it was queued; fetched with `blitframe:get_version_export` and `projectId`, `GET /projects/{projectId}/export/{exportId}`) restores only as a new project, with every variation: `blitframe:create_project` with `fromExportId` or `zipUploadId`.
 5. **Send an idempotency key** with the edit, render, `blitframe:create_project` or `blitframe:import_zip` that uses the upload (`idempotencyKey` over MCP, the `Idempotency-Key` header over REST). Each upload is used once, so a retry without a key after a lost answer could fail on the used upload; with the same key it answers with what the first call made. An edit that names uploads is safe to send again even without a key: the same edit returns the version it made.
 
 ## Above 100 MB

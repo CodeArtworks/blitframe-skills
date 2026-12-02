@@ -70,7 +70,7 @@ Every project has the variation `main`. Edits, history, ZIP imports, renders, ba
 - All or nothing at queueing: every row is checked first, its replacements and uploads included, and a refused row refuses the batch with a message that starts with the row (`variations[1]: ...`). A new file is an upload (`file.uploadId`), each named by one row.
 - The answer is the queued batch. Rows are made one at a time: call `blitframe:get_variation_batch` (`GET /projects/{projectId}/variations/batch/{batchId}`) with `waitSeconds` until `status` is `finished`, `cancelled` or `failed`. Each row is `succeeded` (with the new variation's `headVersionId`, `renderable` and `warnings`), `failed` (`error` says why; the other rows still run) or `skipped`. Succeeded rows can be rendered while the rest run.
 - Then render every new variation in one `blitframe:create_render_batch`, one render per variation with its `variation` (Many videos at once, below).
-- `blitframe:cancel_variation_batch` (`POST /projects/{projectId}/variations/batch/{batchId}/cancel`) stops a batch after the row it is making; the variations it made stay. Ask the user first.
+- `blitframe:cancel_variation_batch` (`POST /projects/{projectId}/variations/batch/{batchId}/cancel`) stops a batch after the row it is making; the variations it made stay, and a batch that has ended is answered unchanged. Ask the user first.
 - At most 10 batches per workspace wait or run at once (`batch_limit`). Send an idempotency key so a retry cannot queue the batch twice.
 
 ## Editable layers
