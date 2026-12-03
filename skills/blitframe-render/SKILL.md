@@ -135,7 +135,7 @@ A render link is a public page that plays a project's video, without an account:
 | `appLovin`, `unityAds` | Playable ad as one HTML file. Requires `clickUrl` |
 | `mintegral`, `moloco`, `liftoff` | Playable ad as one HTML file |
 
-- `clickUrl` is an absolute `https://` URL. `interaction` is `video` or `tapToContinue`; playable platforms accept only `tapToContinue`.
+- `clickUrl` is an absolute `https://` URL. Google rich media and the playable platforms other than `appLovin` and `unityAds` use it only outside their platform: the campaign sets where a click goes. `interaction` is `video` or `tapToContinue`; playable platforms accept only `tapToContinue`.
 - The whole ad must be under 5 MB (`too_large`). The error gives the ad's size and the `quality` or `encoding.bitrateKbps` that would fit, or says to shorten the video: render again with it.
 - `render_not_ready` means the render is not finished (wait for it), or it failed or was cancelled (render the version again); `backup_unavailable` means retry.
 
