@@ -65,7 +65,7 @@ Do not write `data.json` from memory of other animation formats. Read the rules 
 
 **Canvas**
 
-- `w` and `h` are 1 to 4096 pixels; a render's `size` scales the output up to 16384. MP4 and HLS need both to be even.
+- `w` and `h` are 1 to 4096 pixels; a render's `size` scales frames up to 16384. MP4 and HLS need both even, at most 4096 a side with `h264` and 8192 with `hevc` or `av1`.
 - A solid color background is a `ty: 1` layer with `sw`, `sh` and `sc` (a hex string such as `"#101725"`). Never a one-color image.
 
 **Text**

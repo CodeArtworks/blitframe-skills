@@ -33,7 +33,7 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 | `codec` | `mp4` and `hls` only: `h264` (default), `hevc` or `av1`; `hevc` and `av1` need a plan with advanced encoding. HEVC and AV1 are smaller at the same quality but play on fewer devices; HTML ads need `h264` |
 | `quality` | `low`, `medium`, `high` (default) or `extraHigh`. It sets the bitrate for the video's size and frame rate: `low` is half of `high`, `medium` three quarters, `extraHigh` one and a half. A render answers `quality: null` when quality sets nothing: frames, and `encoding.rateControl` `vbr`, `cbr` or `cqp` |
 | `frames` | Only with `frames`, and required there: `{ "start": 0, "end": 30, "format": "png" }`. `end` is exclusive, so `start: 60, end: 61` is one frame. At most 1,000 frames. `png` (default) and `tga` keep transparency; `jpeg` does not |
-| `audio` | `{ "path": "audio/music.mp3", "offsetSeconds": 0 }`: audio for this render only, overriding the version's soundtrack. Frame renders ignore it |
+| `audio` | `{ "path": "audio/music.mp3", "offsetSeconds": 0 }`: audio for this render only, overriding the version's soundtrack. `mp4` and `hls` only: a frame render with `audio` is refused |
 | `name` | The MP4's download file name, up to 200 characters |
 | `replacements` | New text, fonts, images or video by layer for this render alone; the head does not move (the `blitframe-variations` skill) |
 | `size` | `{ "width": 3840, "height": 2160 }`: scale the output; the composition is drawn at its own size and fitted, with black bars if the shape differs. Even for `mp4` and `hls`. Every plan, within its size limit |
