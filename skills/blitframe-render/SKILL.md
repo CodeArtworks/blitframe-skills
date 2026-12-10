@@ -12,7 +12,7 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 
 1. The version's `renderable` is `true` (`blitframe:get_project` shows it for `main`'s head; for another variation, `blitframe:list_variations` with its name as `q`). A version with `problems` is refused (`422 version_not_renderable`), and so is an empty project.
 2. `blitframe:get_usage` (`GET /usage`) shows `renderSecondsRemaining` and `limits`:
-   - `maxDurationSeconds` caps an MP4 or HLS video; `maxLongEdge` and `maxShortEdge` cap the composition's size in every format. `null` means Blitframe's own maximum.
+   - `maxDurationSeconds` caps an MP4 or HLS video; `maxLongEdge` and `maxShortEdge` cap the composition's size and the render's `size` in every format. `null` means Blitframe's own maximum.
    - `watermark: true` means outputs carry a small "Made with Blitframe" mark.
    - `noTrial: true` or `planEnded: true` means the workspace cannot render until a plan starts. Tell the user; do not try.
 3. Preview before you spend: a few frames cost far less than the video.
@@ -74,7 +74,7 @@ Refused when queued, with nothing charged:
 
 | Answer | Meaning | What to do |
 |---|---|---|
-| `422 version_not_renderable` | The version has problems, its files total more than 8 GB, a video was asked of an odd width or height, or what the render writes alone needs more than 40 GB | Fix the version or render frames for an odd size. Over 40 GB: frames, render fewer; video, choose a lower `quality` or a shorter video |
+| `422 version_not_renderable` | The version has problems, its files total more than 8 GB, a video was asked of a composition with an odd width or height, or what the render writes alone needs more than 40 GB | Fix the version or render frames for an odd size (an odd `size` option is `400 invalid_request`). Over 40 GB: frames, render fewer; video, choose a lower `quality` or a shorter video |
 | `403 plan_limit` | Longer or larger than the plan allows | Make the composition shorter, ask for a smaller `size`, or tell the user what the message says lifts the limit |
 | `402 insufficient_render_seconds` | The balance is too low, there is no trial, the trial or plan ended, or a failed payment is still unpaid 3 days after the period ended | Tell the user what the message says. Do not retry |
 | `402 payment_disputed` | A payment is disputed with the card's bank | Tell the user. Renders are paused until it is closed |
