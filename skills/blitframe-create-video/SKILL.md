@@ -13,7 +13,7 @@ Blitframe does not design the video. You write the composition (`data.json`), an
 ## Steps
 
 1. **Check what the workspace may render.** `blitframe:get_usage` (`GET /usage`).
-   - `renderSecondsRemaining` is the balance. `limits.maxDurationSeconds`, `limits.maxLongEdge` and `limits.maxShortEdge` cap one render. The free trial renders up to 30 seconds at up to 1280×720. `limits.maxProjectBytes` caps the files of one version together (100 MB on the free trial).
+   - `renderSecondsRemaining` is the balance. `limits.maxDurationSeconds`, `limits.maxLongEdge` and `limits.maxShortEdge` cap one render. The free trial renders up to 30 seconds at up to 1920×1080. `limits.maxProjectBytes` caps the files of one version together (100 MB on the free trial).
    - `noTrial: true` or `planEnded: true` means the workspace cannot render or add files until a plan starts. Stop and tell the user; do not try.
    - A video costs its length in seconds, rounded up, at least 1, at any size.
 2. **Pick a font from the library.** `blitframe:list_fonts` with `q` (`GET /fonts?q=mont`), and `category` (`serif`, `sansSerif`, `display`, `handwriting`, `monospace`) to match a brand's style. Add `language` for the copy's language, as a Google Fonts language id such as `pl_Latn`, `el_Grek` or `he_Hebr`, so the font has every letter the copy needs. Copy the font's `declaration` into `fonts.list`, and use its `fName` as the text's `f`. Never invent a font name.
