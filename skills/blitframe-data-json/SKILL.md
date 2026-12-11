@@ -124,7 +124,9 @@ Common edits:
 
 ## Problems and warnings
 
-An edit creates the version even when the composition is wrong. Read the answer:
+An edit creates the version even when the composition is wrong. To find out first, `blitframe:check_composition` (`POST /compositions/check`) with `content` (the whole data.json) and `files` (the paths of the other files the version will hold) answers with the same `renderable`, `problems` and `warnings`, without adding anything. How text fits its font, and the files' contents, are checked only when the version is added.
+
+Read the answer:
 
 - `problems`: what stops the version from rendering. `renderable` is `false` until every one is fixed in a new edit. At most 50 are listed.
 - `warnings`: it renders, but that part renders differently from what is written, or not at all. Read each one and decide whether it matters for what the user asked.
