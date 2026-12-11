@@ -124,7 +124,7 @@ Common edits:
 
 ## Problems and warnings
 
-An edit creates the version even when the composition is wrong. To find out first, `blitframe:check_composition` (`POST /compositions/check`) with `content` (the whole data.json) and `files` (the paths of the other files the version will hold) answers with the same `renderable`, `problems` and `warnings`, without adding anything. How text fits its font, and the files' contents, are checked only when the version is added.
+An edit creates the version even when the composition is wrong. To find out first, `blitframe:check_composition` (`POST /compositions/check`) with `content` (the whole data.json) and `files` (the paths of the other files the version will hold) answers with the same `renderable`, `problems` and `warnings`, without adding anything. `missingFonts` names each font that is neither in `files` nor in the font library, with the `path` to add its file at. How text fits its font, and the files' contents, are checked only when the version is added.
 
 Read the answer:
 
